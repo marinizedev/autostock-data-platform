@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: dim_veiculo
+    description: "Dimensão cadastral e operacional atual dos veículos."
+    columns:
+      - name: veiculo_id
+        tests:
+          - unique
+          - not_null
+      - name: marca_nome
+        tests:
+          - not_null
+      - name: modelo_nome
+        tests:
+          - not_null
+      - name: tipo_veiculo
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['HATCH', 'SEDA', 'SUV', 'PICAPE', 'COUPE', 'MOTO']
+      - name: status_veiculo
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['DISPONIVEL', 'VENDIDO', 'DESCONTINUADO']
+      - name: data_entrada_estoque
+        tests:
+          - not_null
+
+  - name: fato_estoque_fipe
+    description: "Fato atual de veículos com comparação entre preço anunciado e referência FIPE."
+    columns:
+      - name: veiculo_id
+        tests:
+          - unique
+          - not_null
+      - name: preco_anunciado
+        tests:
+          - not_null
+      - name: status_veiculo
+        tests:
+          - not_null
+      - name: data_entrada_estoque
+        tests:
+          - not_null
+
+  - name: fato_vendas
+    description: "Fato transacional de vendas realizadas, sem dados pessoais do cliente."
+    columns:
+      - name: venda_id
+        tests:
+          - unique
+          - not_null
+      - name: veiculo_id
+        tests:
+          - not_null
+      - name: marca_nome
+        tests:
+          - not_null
+      - name: modelo_nome
+        tests:
+          - not_null
+      - name: data_venda
+        tests:
+          - not_null
+      - name: valor_final
+        tests:
+          - not_null
+      - name: forma_pagamento
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['PIX', 'DINHEIRO', 'CARTAO_CREDITO', 'CARTAO_DEBITO', 'TRANSFERENCIA', 'FINANCIAMENTO', 'OUTRO']
+      - name: vendedor
+        tests:
+          - not_null
+
+  - name: fato_movimentacao_estoque
+    description: "Histórico de mudanças de situação dos veículos."
+    columns:
+      - name: movimentacao_id
+        tests:
+          - unique
+          - not_null
+      - name: veiculo_id
+        tests:
+          - not_null
+      - name: status_novo
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['DISPONIVEL', 'VENDIDO', 'DESCONTINUADO']
+
+  - name: fato_snapshot_estoque
+    description: "Fotografia diária do estoque e da comparação com a FIPE."
+    columns:
+      - name: data_snapshot
+        tests:
+          - not_null
+      - name: veiculo_id
+        tests:
+          - not_null
+      - name: marca_nome
+        tests:
+          - not_null
+      - name: modelo_nome
+        tests:
+          - not_null
+      - name: tipo_veiculo
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['HATCH', 'SEDA', 'SUV', 'PICAPE', 'COUPE', 'MOTO']
+      - name: status_veiculo
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['DISPONIVEL', 'VENDIDO', 'DESCONTINUADO']
+      - name: preco_anunciado
+        tests:
+          - not_null
+
+  - name: fato_giro_estoque
+    description: "Métricas de permanência e saída dos veículos do estoque."
+    columns:
+      - name: veiculo_id
+        tests:
+          - unique
+          - not_null
+      - name: data_entrada_estoque
+        tests:
+          - not_null
+      - name: status_veiculo
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['DISPONIVEL', 'VENDIDO', 'DESCONTINUADO']
+      - name: idade_estoque_dias
+        tests:
+          - not_null

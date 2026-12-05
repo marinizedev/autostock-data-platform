@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: raw_marca
+      - name: raw_modelo
+      - name: raw_veiculo
+      - name: raw_fipe_referencia
+      - name: raw_venda
+      - name: raw_movimentacao_estoque

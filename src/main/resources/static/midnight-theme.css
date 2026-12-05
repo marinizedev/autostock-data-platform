@@ -1,0 +1,566 @@
+/* ==========================================================================
+   AUTOSTOCK — TEMA COOL SLATE (Azul Ardósia Encorpado & Cards Brancos)
+   ========================================================================== */
+
+:root {
+  /* Altere aqui se quiser mais escuro ou mais claro: */
+  --canvas: #dbe4ef;             /* Azul acinzentado com presença e contraste */
+  --bg-card: #ffffff;            /* Cards brancos que saltam do fundo */
+  --bg-elevated: #e9eff6;        /* Cabeçalhos e áreas de destaque suaves */
+  --border-subtle: #cad5e2;      /* Bordas bem definidas */
+  --border-focus: #0284c7;       /* Foco em azul moderno */
+  --ink: #0f172a;                /* Azul marinho profundo para títulos e números */
+  --text-body: #1e293b;          /* Texto corrido com leitura perfeita */
+  --text-muted: #475569;         /* Rótulos e legendas legíveis */
+  --deep: #0b0f19;               /* Sidebar escura alinhada ao Streamlit */
+  --green: #a6d95b;
+  --green-dark: #15803d;
+}
+
+/* Fundo Geral e Área Principal */
+body, .app-shell, .main-area {
+  background: var(--canvas) !important;
+  color: var(--text-body) !important;
+}
+
+/* Topbar */
+.topbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.breadcrumb a, .user-name {
+  color: var(--ink) !important;
+}
+.crumb-slash {
+  color: var(--text-muted) !important;
+}
+.avatar {
+  background: #bae6fd !important;
+  color: #0369a1 !important;
+}
+
+/* Sidebar Executiva */
+.sidebar {
+  background: var(--deep) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.side-label {
+  color: #8fa099 !important;
+}
+.nav-item {
+  color: #c0ccc7 !important;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+.nav-item.active {
+  background: rgba(166, 217, 91, 0.15) !important;
+  color: #ffffff !important;
+}
+
+/* Cards de Métricas (KPIs) — Agora com Relevo Nítido */
+.stat-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+  border-radius: 10px !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1) !important;
+  border-color: #94a3b8 !important;
+}
+.stat-label {
+  color: var(--text-muted) !important;
+  font-weight: 700 !important;
+}
+.stat-value {
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+}
+.stat-caption {
+  color: var(--text-muted) !important;
+}
+.metric-icon-dark {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+.metric-icon-green {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+.metric-icon-orange {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+}
+.metric-icon-violet {
+  background: #ede9fe !important;
+  color: #6d28d9 !important;
+}
+
+/* Barra de Filtros */
+.filter-bar {
+  background: transparent !important;
+}
+.search-box input,
+.filter-select select,
+.filter-select input {
+  background: #ffffff !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--ink) !important;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.search-box input:focus,
+.filter-select select:focus {
+  border-color: var(--border-focus) !important;
+}
+
+/* Painel de Estoque e Tabela */
+.inventory-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+  border-radius: 10px !important;
+}
+.inventory-head {
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+.inventory-title h2 {
+  color: var(--ink) !important;
+}
+thead, thead tr {
+  background: var(--bg-elevated) !important;
+}
+thead th {
+  color: var(--text-muted) !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+tbody td {
+  color: var(--text-body) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+tbody tr:hover {
+  background: #f1f5f9 !important;
+}
+
+/* Vitrine (Showroom Cards) */
+.showroom-section {
+  border-color: var(--border-subtle) !important;
+}
+.showroom-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+  border-radius: 12px !important;
+}
+.showroom-body h3 {
+  color: var(--ink) !important;
+}
+
+/* Cards Analíticos e de Insights */
+.analytics-card, .insight-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+}
+.analytics-heading h3, .insight-note strong {
+  color: var(--ink) !important;
+}
+
+/* Botões */
+.button-outline {
+  background: #ffffff !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--ink) !important;
+}
+.button-outline:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+}
+.button-quiet {
+  background: #e2e8f0 !important;
+  color: var(--text-body) !important;
+}
+
+/* Diálogos e Modais */
+.form-dialog, .confirm-dialog {
+  background: #ffffff !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2) !important;
+  color: var(--ink) !important;
+}
+.dialog-head h2 {
+  color: var(--ink) !important;
+}
+.field input, .field select {
+  background: #ffffff !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--ink) !important;
+}
+
+/* ==========================================================================
+   NAVEGAÇÃO MODULAR (SPA)
+   ========================================================================== */
+.app-view {
+  display: none;
+  animation: fadeInView 0.22s ease-out;
+}
+
+.app-view.active {
+  display: block;
+}
+
+@keyframes fadeInView {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   VITRINE MODERNA & FICHA DETALHADA DO VEÍCULO
+   ========================================================================== */
+
+/* Grid fluido e responsivo para múltiplos carros */
+.showroom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 18px !important;
+}
+
+.showroom-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.showroom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+}
+
+.showroom-photo-wrap {
+  height: 180px !important;
+  position: relative;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.showroom-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.showroom-card:hover .showroom-photo {
+  transform: scale(1.06);
+}
+
+.showroom-pricing {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: rgba(14, 165, 233, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid #0284c7;
+}
+
+.showroom-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-heading, #0f172a);
+}
+
+.showroom-installment {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.showroom-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, #f1f5f9);
+}
+
+.showroom-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 0;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.showroom-detail-btn:hover {
+  background: #0369a1;
+}
+
+/* --- Modal Ficha Técnica --- */
+.vehicle-detail-dialog {
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  max-width: 680px;
+  width: 92vw;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+.vehicle-detail-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.vehicle-detail-content {
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  border: 0;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+}
+
+.detail-hero {
+  position: relative;
+  height: 260px;
+  background: #0f172a;
+}
+
+.detail-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-hero-badges {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-badge-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+}
+
+.detail-badge-pill.highlight {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.detail-body {
+  padding: 20px 24px 24px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-brand-year {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.detail-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 2px 0 0;
+  color: #0f172a;
+}
+
+.detail-price-box {
+  text-align: right;
+}
+
+.detail-price-label {
+  font-size: 0.72rem;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.detail-price {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #0284c7;
+}
+
+.detail-installment {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.analytics-gate {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(28px, 6vw, 72px);
+  border: 1px solid rgba(166, 217, 91, .18);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 82% 25%, rgba(129, 140, 248, .16), transparent 38%), linear-gradient(135deg, #101821, #17242b);
+}
+.analytics-gate h1 { max-width: 600px; margin: 12px 0; color: #f1f5ee; font: 800 clamp(32px, 5vw, 52px)/1.08 Manrope, sans-serif; letter-spacing: -1.6px; }
+.analytics-gate p { max-width: 520px; color: #a9b6ae; line-height: 1.8; }
+.analytics-gate .button { margin-top: 12px; }
+.analytics-gate small { margin-top: 14px; color: #82918a; }
+
+.sale-dialog { width: min(560px, calc(100% - 28px)); }
+.sale-details-dialog { width: min(500px, calc(100% - 28px)); }
+.sale-details-content { padding: 23px; }
+.sale-details-list { display: grid; gap: 0; margin: 0; }
+.sale-details-list > div { display: grid; grid-template-columns: minmax(120px, 1fr) 1.4fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e8ece9; }
+.sale-details-list dt { color: #75817a; font-size: 11px; }
+.sale-details-list dd { margin: 0; color: #27352d; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Grid de especificações técnicas */
+.detail-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.spec-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spec-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.spec-value {
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.detail-highlights {
+  padding: 14px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  margin-bottom: 20px;
+}
+
+.detail-highlights h4 {
+  font-size: 0.85rem;
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.highlights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.highlights-list span {
+  color: #10b981;
+  font-weight: bold;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.detail-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #10b981 !important;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 10px 18px;
+}
+
+.detail-cta-btn:hover {
+  background: #059669 !important;
+}
+
+@media (max-width: 600px) {
+  .detail-specs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .highlights-list {
+    grid-template-columns: 1fr;
+  }
+  .detail-header {
+    flex-direction: column;
+  }
+  .detail-price-box {
+    text-align: left;
+  }
+}

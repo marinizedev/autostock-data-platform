@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a20">
+  <meta name="description" content="AutoStock — gestão inteligente do estoque de veículos.">
+  <title>AutoStock — Gestão de estoque</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/visual-addon.css">
+  <link rel="stylesheet" href="/midnight-theme.css">
+  <link rel="stylesheet" href="/workspace-theme.css?v=1">
+
+  <!-- Script principal -->
+  <script src="/app.js?v=14" defer></script>
+  <script src="/usuarios.js?v=3" defer></script>
+  <script src="/auditoria.js?v=1" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ======================================================================
+         SIDEBAR
+         ====================================================================== -->
+    <aside class="sidebar">
+
+      <!-- Marca -->
+      <a class="brand-lockup" href="#overview" aria-label="AutoStock início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <path d="M5 21.5 7.7 14a3 3 0 0 1 2.8-2h15a3 3 0 0 1 2.8 2l2.7 7.5v7h-4v-2.2H9V28H5z"/>
+            <path d="M7.2 21h23l-1.8-5a1 1 0 0 0-.95-.7h-17a1 1 0 0 0-.95.7z"/>
+            <circle cx="10" cy="22.5" r="1.35"/>
+            <circle cx="27" cy="22.5" r="1.35"/>
+            <path d="M12 8h12"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>AutoStock</strong>
+          <small>GESTÃO AUTOMOTIVA</small>
+        </span>
+      </a>
+
+      <!-- Navegação -->
+      <div class="side-label">ESPAÇO DE TRABALHO</div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <a class="nav-item active" href="#overview">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg></span>
+          Visão geral
+        </a>
+
+        <a class="nav-item" href="#showroom">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 14 1.4-4.2A2 2 0 0 1 7.3 8.5h9.4a2 2 0 0 1 1.9 1.3L20 14v4h-2v-1.5H6V18H4z"/><path d="M6 13.5h12M7 10.5h10"/><circle cx="7.5" cy="15" r=".7"/><circle cx="16.5" cy="15" r=".7"/></svg></span>
+          Prévia da vitrine
+        </a>
+
+        <!-- Aba restrita a Vendedor e Administrador -->
+        <a class="nav-item" id="navInventory" href="#inventory" data-role="ROLE_VENDEDOR,ROLE_ADMIN">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5v-1h6v1M8.5 9h7M8.5 13h7M8.5 17h4"/></svg></span>
+          Gestão de estoque
+        </a>
+
+        <!-- Administração restrita ao administrador -->
+        <a class="nav-item" id="navUsers" href="#users" data-role="ROLE_ADMIN">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="8" r="3"/>
+              <path d="M3.5 19c.7-3 2.5-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/>
+              <path d="M16 8.5h5M18.5 6v5"/>
+            </svg>
+          </span>
+          Gestão de usuários
+        </a>
+
+        <a class="nav-item" id="navAudit" href="#audit" data-role="ROLE_ADMIN" style="display: none;">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 3.5h9l3 3V20.5H6z"/>
+              <path d="M15 3.5v4h4M9 12h6M9 16h6"/>
+            </svg>
+          </span>
+          Auditoria
+        </a>
+
+        <!-- Seção Executiva / Analista (DW) - Oculta por padrão para visitantes -->
+        <div id="sectionAnalytics" style="display: none;">
+          <div class="side-label" style="margin-top: 1.5rem;">BUSINESS INTELLIGENCE</div>
+          <a class="nav-item" id="navAnalytics" href="http://localhost:8501" target="_blank" rel="noopener noreferrer" style="border: 1px dashed rgba(166, 217, 91, 0.4); background: rgba(166, 217, 91, 0.05);">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 16V11M12 16V5M17.5 16V8"/></svg></span>
+            DW Analytics (FIPE) ↗
+          </a>
+        </div>
+      </nav>
+
+      <!-- Rodapé da sidebar -->
+      <div class="sidebar-bottom">
+        <span class="help-mark" aria-hidden="true">i</span>
+        <div>
+          <strong>Gestão com clareza</strong>
+          <p>O essencial do seu estoque, em um só lugar.</p>
+        </div>
+      </div>
+      <div class="sidebar-version">AUTOSTOCK <span>•</span> GESTÃO DE ESTOQUE</div>
+
+    </aside>
+
+
+    <!-- ======================================================================
+         ÁREA PRINCIPAL
+         ====================================================================== -->
+    <main class="main-area" id="overview">
+
+      <!-- Topbar Dinâmica -->
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span>AutoStock</span>
+          <span class="crumb-slash">/</span>
+          <strong id="breadcrumbCurrent">Visão geral</strong>
+        </div>
+
+        <div class="topbar-right">
+          <span class="connection" id="connectionStatus" data-state="loading"><i></i> Conectando à API…</span>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <a class="topbar-public-link" href="/" target="_blank" rel="noopener noreferrer">Abrir vitrine <span aria-hidden="true">↗</span></a>
+
+          <!-- Perfil do Usuário -->
+          <span class="user-chip" id="userChip">
+            <span class="avatar" id="userAvatar" aria-hidden="true">V</span>
+            <span class="user-name" id="userName">Visitante</span>
+          </span>
+
+          <!-- Botão Entrar (visível apenas para não autenticados) -->
+          <a href="/login.html" id="loginLink" class="nav-item" style="padding: 6px 14px; background: rgba(166, 217, 91, 0.15); border: 1px solid var(--accent-primary); border-radius: 999px; color: var(--accent-primary); font-weight: 600; text-decoration: none;">
+            Entrar ↗
+          </a>
+
+          <!-- Logout (oculto quando deslogado) -->
+          <form id="logoutForm" class="logout-form" action="/logout" method="post" style="display: none;">
+            <input type="hidden" name="_csrf" id="logoutCsrfToken" value="">
+            <button class="logout-button" type="submit" aria-label="Sair da conta">
+              <span aria-hidden="true">↗</span> Sair
+            </button>
+          </form>
+        </div>
+      </header>
+
+
+      <!-- ================================================================
+           CONTEÚDO DAS TELAS (MÓDULOS SPA)
+           ================================================================ -->
+      <section class="page-content">
+
+        <!-- --------------------------------------------------------------
+             TELA 1: VISÃO GERAL (Dashboard Executivo)
+             -------------------------------------------------------------- -->
+        <div class="app-view active" id="view-overview">
+
+          <!-- Hero Banner -->
+          <section class="hero-banner" aria-label="Apresentação do AutoStock">
+            <div class="hero-shade"></div>
+
+            <div class="hero-copy">
+              <span class="hero-kicker"><i></i> GESTÃO DE ESTOQUE AUTOMOTIVO</span>
+              <h1>Seu estoque em ordem.<br><em>Seu próximo negócio</em> em movimento.</h1>
+              <p>Uma visão clara para cuidar de cada veículo e fazer a operação avançar.</p>
+              <button class="hero-cta" id="newVehicleButton" type="button">
+                Adicionar veículo <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="hero-note">
+              <span class="hero-note-line"></span>
+              <span>VISÃO COMPLETA<br><strong>DA SUA OPERAÇÃO</strong></span>
+            </div>
+            <div class="hero-index">AUTOSTOCK <span>•</span> 01</div>
+          </section>
+
+          <!-- Cabeçalho da Visão Geral + Ações -->
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">SEU NEGÓCIO EM NÚMEROS</span>
+              <h2>Visão geral <span class="live-pill"><i></i> ATUALIZADO</span></h2>
+            </div>
+
+            <div class="report-actions">
+              <button class="subtle-button" id="exportCsvButton" type="button" title="Baixar os veículos filtrados em CSV">
+                <span class="report-icon" aria-hidden="true">⇩</span> Exportar CSV
+              </button>
+              <button class="subtle-button" id="printReportButton" type="button" title="Imprimir ou salvar o painel como PDF">
+                <span class="report-icon" aria-hidden="true">▤</span> Imprimir relatório
+              </button>
+              <button class="subtle-button refresh-action" id="refreshButton" type="button">
+                <span class="refresh-icon" aria-hidden="true">↻</span> Atualizar
+              </button>
+            </div>
+          </div>
+
+          <!-- Cards de Estatísticas -->
+          <section class="stats-grid" aria-label="Resumo do estoque">
+            <article class="stat-card">
+              <div class="stat-label"><span class="metric-icon metric-icon-dark" aria-hidden="true">▣</span> VEÍCULOS CADASTRADOS</div>
+              <div class="stat-value" id="statTotal">—</div>
+              <div class="stat-bottom">
+                <span class="mini-track"><i id="totalTrack"></i></span>
+                <span class="stat-caption">no inventário</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-label"><span class="metric-icon metric-icon-green" aria-hidden="true">✓</span> DISPONÍVEIS</div>
+              <div class="stat-value" id="statAvailable">—</div>
+              <div class="stat-bottom">
+                <span class="status-point"></span>
+                <span class="stat-caption">prontos para negociação</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-label"><span class="metric-icon metric-icon-orange" aria-hidden="true">↗</span> VENDIDOS</div>
+              <div class="stat-value" id="statSold">—</div>
+              <div class="stat-bottom">
+                <span class="stat-caption">mantidos no histórico</span>
+              </div>
+            </article>
+
+            <article class="stat-card stat-card-value">
+              <div class="stat-label"><span class="metric-icon metric-icon-violet" aria-hidden="true">R$</span> VALOR DISPONÍVEL</div>
+              <div class="stat-value money-value" id="statValue">—</div>
+              <div class="stat-bottom">
+                <span class="stat-caption">valor anunciado no estoque</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Gráficos e Composição -->
+          <section class="analytics-grid" aria-label="Análise do estoque">
+            <article class="analytics-card">
+              <div class="analytics-heading">
+                <div>
+                  <span class="eyebrow">COMPOSIÇÃO</span>
+                  <h3>Situação do estoque</h3>
+                </div>
+                <span class="analytics-tag">TODOS OS VEÍCULOS</span>
+              </div>
+              <div id="statusAnalytics" class="status-analytics"></div>
+            </article>
+
+            <article class="analytics-card">
+              <div class="analytics-heading">
+                <div>
+                  <span class="eyebrow">MIX DE PRODUTOS</span>
+                  <h3>Veículos por marca</h3>
+                </div>
+                <span class="analytics-tag">TOP 5</span>
+              </div>
+              <div id="brandAnalytics" class="brand-analytics"></div>
+            </article>
+          </section>
+
+          <!-- Indicadores Adicionais -->
+          <section class="insight-grid" aria-label="Indicadores adicionais">
+            <article class="insight-card">
+              <span class="insight-label">PREÇO MÉDIO DISPONÍVEL</span>
+              <strong id="avgAvailablePrice">—</strong>
+              <span class="insight-note">por veículo disponível</span>
+            </article>
+
+            <article class="insight-card">
+              <span class="insight-label">QUILOMETRAGEM MÉDIA</span>
+              <strong id="avgMileage">—</strong>
+              <span class="insight-note">considerando todo o estoque</span>
+            </article>
+
+            <article class="insight-card">
+              <span class="insight-label">MARCAS CADASTRADAS</span>
+              <strong id="brandCount">—</strong>
+              <span class="insight-note">presentes no inventário</span>
+            </article>
+          </section>
+
+        </div>
+
+
+        <!-- --------------------------------------------------------------
+             TELA 2: VITRINE PÚBLICA (Catálogo Comercial)
+             -------------------------------------------------------------- -->
+        <div class="app-view" id="view-showroom">
+
+          <section class="showroom-section" id="showroom" aria-labelledby="showroomTitle">
+            <div class="showroom-heading">
+              <div>
+                <span class="eyebrow">SELEÇÃO DO ESTOQUE</span>
+                <h2 id="showroomTitle">Vitrine AutoStock</h2>
+                <p>Uma apresentação visual dos veículos disponíveis para negociação.</p>
+              </div>
+              <a class="showroom-link" href="#inventory">Ver inventário completo <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="showroom-grid" id="showroomGrid" aria-live="polite">
+              <div class="showroom-loading"><span class="spinner"></span> Preparando a vitrine…</div>
+            </div>
+
+            <p class="showroom-disclaimer"><span aria-hidden="true">i</span> Imagens ilustrativas. Os cadastros atuais não possuem fotos vinculadas individualmente.</p>
+          </section>
+
+        </div>
+
+
+        <!-- --------------------------------------------------------------
+             TELA 3: GESTÃO DE ESTOQUE (Backoffice Operacional)
+             -------------------------------------------------------------- -->
+        <div class="app-view" id="view-inventory">
+
+          <section class="inventory-card" id="inventory">
+
+            <!-- Cabeçalho do Inventário -->
+            <div class="inventory-head">
+              <div class="inventory-title">
+                <span class="inventory-mark"></span>
+                <div>
+                  <h2>Inventário de veículos</h2>
+                  <p>Consulte, filtre e mantenha os cadastros atualizados.</p>
+                </div>
+              </div>
+
+              <div class="manage-actions">
+                <button class="button button-outline" id="newBrandButton" type="button">
+                  <span aria-hidden="true">＋</span> Cadastrar marca
+                </button>
+                <button class="button button-outline" id="newModelButton" type="button">
+                  <span aria-hidden="true">＋</span> Cadastrar modelo
+                </button>
+              </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filter-bar">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.5"/>
+                  <path d="m16 16 4.5 4.5"/>
+                </svg>
+                <input
+                  id="filterSearch"
+                  type="search"
+                  placeholder="Buscar por marca, modelo ou cor…"
+                  aria-label="Buscar veículos por texto"
+                >
+              </label>
+
+              <label class="filter-select">
+                <span>SITUAÇÃO</span>
+                <select id="filterStatus" aria-label="Filtrar por situação">
+                  <option value="">Todas as situações</option>
+                  <option value="DISPONIVEL">Disponível</option>
+                  <option value="VENDIDO">Vendido</option>
+                  <option value="DESCONTINUADO">Descontinuado</option>
+                </select>
+              </label>
+
+              <label class="filter-select type-filter">
+                <span>TIPO</span>
+                <select id="filterTipo" aria-label="Filtrar por tipo de veículo">
+                  <option value="">Todos os tipos</option>
+                  <option value="HATCH">Hatch</option>
+                  <option value="SEDA">Sedã</option>
+                  <option value="SUV">SUV</option>
+                  <option value="PICAPE">Picape</option>
+                  <option value="COUPE">Cupê</option>
+                  <option value="MOTO">Moto</option>
+                </select>
+              </label>
+
+              <label class="filter-select year-filter">
+                <span>ANO</span>
+                <input
+                  id="filterYear"
+                  type="number"
+                  min="1886"
+                  max="2100"
+                  placeholder="Todos"
+                  aria-label="Filtrar por ano"
+                >
+              </label>
+
+              <label class="filter-select brand-filter">
+                <span>MARCA</span>
+                <select id="filterBrand" aria-label="Filtrar por marca">
+                  <option value="">Todas as marcas</option>
+                </select>
+              </label>
+
+              <label class="filter-select model-filter">
+                <span>MODELO</span>
+                <select id="filterModel" aria-label="Filtrar por modelo">
+                  <option value="">Todos os modelos</option>
+                </select>
+              </label>
+
+              <label class="filter-select price-filter">
+                <span>PREÇO MÍN.</span>
+                <input
+                  id="filterPriceMin"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="Sem mínimo"
+                  aria-label="Preço mínimo em reais"
+                >
+              </label>
+
+              <label class="filter-select price-filter">
+                <span>PREÇO MÁX.</span>
+                <input
+                  id="filterPriceMax"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="Sem máximo"
+                  aria-label="Preço máximo em reais"
+                >
+              </label>
+
+              <button class="clear-filters" id="resetFilters" type="button">
+                Limpar filtros
+              </button>
+            </div>
+
+            <!-- Tabela -->
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>VEÍCULO</th>
+                    <th>ANO</th>
+                    <th>QUILOMETRAGEM</th>
+                    <th>PREÇO ANUNCIADO</th>
+                    <th>SITUAÇÃO</th>
+                    <th class="actions-heading">AÇÕES</th>
+                  </tr>
+                </thead>
+                <tbody id="vehicleRows">
+                  <tr>
+                    <td colspan="6" class="loading-cell"><span class="spinner"></span>Sincronizando inventário…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Rodapé da tabela -->
+            <div class="table-footer">
+              <span id="tableSummary">Carregando dados…</span>
+              <span class="footer-live"><i></i> Dados atualizados da API</span>
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- ================================================================
+            TELA: GESTÃO DE USUÁRIOS — ADMIN
+          ================================================================ -->
+      <div class="app-view" id="view-users" aria-hidden="true">
+        <section class="users-card" aria-labelledby="usersTitle">
+          <div class="users-head">
+            <div class="users-title">
+              <span class="users-mark"></span>
+              <div>
+                <span class="eyebrow">ADMINISTRAÇÃO DE ACESSO</span>
+                <h2 id="usersTitle">Gestão de usuários</h2>
+                <p>Controle as contas e os perfis que podem acessar o AutoStock.</p>
+              </div>
+            </div>
+
+            <button class="button button-primary" id="newUserButton" type="button">
+              <span aria-hidden="true">＋</span> Novo usuário
+            </button>
+          </div>
+
+          <div class="users-notice">
+            <span class="users-notice-icon" aria-hidden="true">i</span>
+            <p>
+              Senhas nunca são exibidas nesta tela. As contas iniciais configuradas pelo
+              ambiente continuam identificadas como gerenciadas por configuração.
+            </p>
+          </div>
+
+          <div class="users-table-wrap">
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>USUÁRIO</th>
+                  <th>PERFIS</th>
+                  <th>STATUS</th>
+                  <th>ORIGEM</th>
+                  <th class="actions-heading">AÇÕES</th>
+                </tr>
+              </thead>
+              <tbody id="userRows">
+                <tr>
+                  <td colspan="5" class="loading-cell">
+                    <span class="spinner"></span> Carregando usuários…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="users-footer">
+            <span id="userTableSummary">Carregando usuários…</span>
+            <span class="footer-live"><i></i> Dados atualizados da API</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+          TELA: AUDITORIA ADMINISTRATIVA
+          ================================================================ -->
+      <div class="app-view" id="view-audit" aria-hidden="true">
+        <section class="audit-card" aria-labelledby="auditTitle">
+          <div class="audit-head">
+            <div class="audit-title">
+              <span class="audit-mark"></span>
+              <div>
+                <span class="eyebrow">GOVERNANÇA E RASTREABILIDADE</span>
+                <h2 id="auditTitle">Auditoria operacional</h2>
+                <p>Consulte as alterações registradas pelos usuários do AutoStock.</p>
+              </div>
+            </div>
+            <button class="button button-outline" id="refreshAuditButton" type="button">↻ Atualizar</button>
+          </div>
+
+          <div class="audit-notice">
+            <span class="users-notice-icon" aria-hidden="true">i</span>
+            <p>A trilha é somente leitura. Eventos não podem ser editados ou removidos por esta tela.</p>
+          </div>
+
+          <form id="auditFilterForm" class="audit-filters">
+            <label class="filter-select">
+              <span>ENTIDADE</span>
+              <select id="auditEntity">
+                <option value="">Todas</option>
+                <option value="USUARIO">Usuário</option>
+                <option value="VEICULO">Veículo</option>
+                <option value="VENDA">Venda</option>
+                <option value="MARCA">Marca</option>
+                <option value="MODELO">Modelo</option>
+              </select>
+            </label>
+
+            <label class="filter-select">
+              <span>AÇÃO</span>
+              <select id="auditAction">
+                <option value="">Todas</option>
+                <option value="CRIADO">Criado</option>
+                <option value="ATUALIZADO">Atualizado</option>
+                <option value="EXCLUIDO">Excluído</option>
+                <option value="PERFIS_ALTERADOS">Perfis alterados</option>
+                <option value="ATIVADO">Ativado</option>
+                <option value="DESATIVADO">Desativado</option>
+                <option value="SENHA_REDEFINIDA">Senha redefinida</option>
+                <option value="VENDA_REGISTRADA">Venda registrada</option>
+              </select>
+            </label>
+
+            <label class="filter-select audit-actor-filter">
+              <span>ATOR</span>
+              <input id="auditActor" type="search" maxlength="80" placeholder="Buscar usuário…">
+            </label>
+
+            <label class="filter-select">
+              <span>DESDE</span>
+              <input id="auditFrom" type="date">
+            </label>
+
+            <label class="filter-select">
+              <span>ATÉ</span>
+              <input id="auditTo" type="date">
+            </label>
+
+            <button class="clear-filters" id="clearAuditFilters" type="button">Limpar filtros</button>
+          </form>
+
+          <div class="audit-table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>DATA E HORA</th>
+                  <th>ENTIDADE</th>
+                  <th>AÇÃO</th>
+                  <th>ATOR</th>
+                  <th>REGISTRO</th>
+                  <th>DETALHES</th>
+                </tr>
+              </thead>
+                <tbody id="auditRows">
+                <tr>
+                  <td colspan="6" class="loading-cell"><span class="spinner"></span> Carregando auditoria…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="audit-footer">
+            <span id="auditSummary">Carregando eventos…</span>
+            <div class="audit-pagination">
+              <button class="button button-quiet" id="auditPrevious" type="button">← Anterior</button>
+              <span id="auditPageLabel">Página 1</span>
+              <button class="button button-quiet" id="auditNext" type="button">Próxima →</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+        <!-- Rodapé da página -->
+        <footer class="page-footer"><span>AutoStock</span><i>•</i> Gestão de estoque de veículos</footer>
+
+      </section>
+    </main>
+  </div>
+
+
+  <!-- ========================================================================
+       DIÁLOGO: CADASTRO / EDIÇÃO (veículo, marca e modelo)
+       ======================================================================== -->
+  <dialog id="formDialog" class="form-dialog">
+    <form id="dialogForm" method="dialog">
+
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow" id="dialogEyebrow">NOVO CADASTRO</div>
+          <h2 id="dialogTitle">Adicionar veículo</h2>
+          <p id="dialogDescription">Preencha as informações para registrar no estoque.</p>
+        </div>
+        <button class="close-button" type="button" id="closeDialog" aria-label="Fechar">×</button>
+      </div>
+
+      <div id="dialogFields" class="dialog-fields"></div>
+
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" id="cancelDialog">Cancelar</button>
+        <button class="button button-primary" type="submit" id="saveDialog">Salvar cadastro <span aria-hidden="true">→</span></button>
+      </div>
+
+    </form>
+  </dialog>
+
+    <!-- ========================================================================
+       DIÁLOGO: FICHA TÉCNICA E DETALHES DO VEÍCULO (VITRINE)
+       ======================================================================== -->
+  <dialog id="vehicleDetailDialog" class="vehicle-detail-dialog">
+    <div class="vehicle-detail-content">
+      <button class="close-button detail-close" type="button" id="closeVehicleDetail" aria-label="Fechar detalhes">×</button>
+
+      <div class="detail-hero">
+        <img id="detailPhoto" src="" alt="Foto do veículo" class="detail-photo">
+        <div class="detail-hero-badges">
+          <span class="detail-badge-pill" id="detailStatusBadge">Disponível</span>
+          <span class="detail-badge-pill">Imagem ilustrativa</span>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-header">
+          <div>
+            <div class="detail-brand-year" id="detailBrandYear">MARCA • ANO</div>
+            <h2 class="detail-title" id="detailModelTitle">Modelo do Veículo</h2>
+          </div>
+          <div class="detail-price-box">
+            <span class="detail-price-label">Preço anunciado</span>
+            <div class="detail-price" id="detailPrice">R$ 0,00</div>
+            <span class="detail-installment" id="detailInstallment">Condições de pagamento: consulte a loja</span>
+          </div>
+        </div>
+
+        <div class="detail-specs-grid">
+          <div class="spec-card">
+            <span class="spec-label">Ano de fabricação</span>
+            <strong class="spec-value" id="detailSpecYear">—</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Quilometragem</span>
+            <strong class="spec-value" id="detailSpecKm">—</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Cor</span>
+            <strong class="spec-value" id="detailSpecColor">—</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Tipo</span>
+            <strong class="spec-value" id="detailSpecType">—</strong>
+          </div>
+        </div>
+
+        <div class="detail-highlights">
+          <h4>Informações do anúncio</h4>
+          <ul class="highlights-list">
+            <li><span>i</span> A imagem é ilustrativa e pode não representar a unidade exata.</li>
+            <li><span>i</span> Ano, cor, quilometragem e preço correspondem aos dados cadastrados no estoque.</li>
+            <li><span>i</span> Disponibilidade, documentação, garantia e condições comerciais devem ser confirmadas com a loja.</li>
+          </ul>
+        </div>
+
+        <div class="detail-actions">
+          <button class="button button-quiet" type="button" id="closeDetailBottom">Voltar à vitrine</button>
+
+          <!-- Botão para visitantes/clientes abrirem contato comercial -->
+          <a class="button button-primary detail-cta-btn" id="detailContactBtn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            Tenho interesse / Falar com consultor
+          </a>
+
+          <!-- Botão visível para quem tem permissão de edição (Vendedor/Admin) -->
+          <button class="button button-secondary" type="button" id="detailEditShortcut" style="display: none;">
+            Editar este cadastro <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+
+  <!-- ========================================================================
+       DIÁLOGO: CONFIRMAÇÃO DE EXCLUSÃO
+       ======================================================================== -->
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <form method="dialog">
+
+      <div class="confirm-symbol">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 2.8 19a1.3 1.3 0 0 0 1.1 2h16.2a1.3 1.3 0 0 0 1.1-2L12 3Z"/>
+          <path d="M12 9v5m0 3h.01"/>
+        </svg>
+      </div>
+
+      <div class="confirm-eyebrow">CONFIRMAÇÃO DE EXCLUSÃO</div>
+      <h2 id="confirmTitle">Excluir veículo?</h2>
+      <p id="confirmMessage">Esta ação não pode ser desfeita.</p>
+
+      <div class="confirm-record" id="confirmRecord"></div>
+
+      <div class="confirm-tip"><span>i</span> Se o veículo foi vendido, altere a situação para <strong>Vendido</strong> para preservar o histórico.</div>
+
+      <div class="confirm-actions">
+        <button class="button button-quiet" value="cancel">Manter cadastro</button>
+        <button class="button button-danger" value="confirm"><span aria-hidden="true">⌫</span> Excluir veículo</button>
+      </div>
+
+    </form>
+  </dialog>
+
+  <dialog id="saleDialog" class="form-dialog sale-dialog">
+    <form id="saleForm">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">ROTINA DE VENDA</div>
+          <h2>Registrar venda</h2>
+          <p id="saleVehicleTitle">Veículo selecionado</p>
+        </div>
+        <button class="close-button" type="button" id="closeSaleDialog" aria-label="Fechar">×</button>
+      </div>
+      <div class="dialog-fields">
+        <div class="field full">
+          <label for="saleCustomer">Nome do cliente</label>
+          <input id="saleCustomer" name="clienteNome" type="text" maxlength="120" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="saleValue">Valor final (R$)</label>
+          <input id="saleValue" name="valorFinal" type="number" min="0.01" step="0.01" required>
+        </div>
+        <div class="field">
+          <label for="saleDate">Data da venda</label>
+          <input id="saleDate" name="dataVenda" type="date" required>
+        </div>
+        <div class="field full">
+          <label for="salePayment">Forma de pagamento</label>
+          <select id="salePayment" name="formaPagamento" required>
+            <option value="">Selecione</option>
+            <option value="PIX">Pix</option>
+            <option value="DINHEIRO">Dinheiro</option>
+            <option value="CARTAO_CREDITO">Cartão de crédito</option>
+            <option value="CARTAO_DEBITO">Cartão de débito</option>
+            <option value="TRANSFERENCIA">Transferência</option>
+            <option value="FINANCIAMENTO">Financiamento</option>
+            <option value="OUTRO">Outro</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="saleObservation">Observação (opcional)</label>
+          <textarea id="saleObservation" name="observacao" maxlength="500" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" id="cancelSaleDialog">Cancelar</button>
+        <button class="button button-primary" type="submit" id="confirmSaleButton">Confirmar venda</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="saleDetailsDialog" class="form-dialog sale-details-dialog">
+    <div class="sale-details-content">
+      <div class="dialog-head">
+        <div><div class="eyebrow">VENDA REGISTRADA</div><h2 id="saleDetailsTitle">Detalhes da venda</h2></div>
+        <button class="close-button" type="button" id="closeSaleDetails" aria-label="Fechar">×</button>
+      </div>
+      <div id="saleDetailsBody" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog id="movementHistoryDialog" class="movement-history-dialog">
+    <div class="movement-history-content">
+      <div class="dialog-head">
+        <div><div class="eyebrow">HISTÓRICO DO ESTOQUE</div><h2 id="movementHistoryTitle">Veículo</h2><p>Movimentações de situação registradas para esta unidade.</p></div>
+        <button class="close-button" type="button" id="closeMovementHistory" aria-label="Fechar histórico">×</button>
+      </div>
+      <div id="movementHistoryList" class="movement-history-list" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog id="userDialog" class="form-dialog user-dialog">
+    <form id="userForm">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">ADMINISTRAÇÃO DE ACESSO</div>
+          <h2>Novo usuário</h2>
+          <p>Crie uma conta e atribua pelo menos um perfil.</p>
+        </div>
+        <button class="close-button" type="button" id="closeUserDialog" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="dialog-fields">
+        <div class="field full">
+          <label for="userUsername">Nome de usuário</label>
+          <input id="userUsername" name="username" type="text" maxlength="80" autocomplete="off" required>
+        </div>
+
+        <div class="field full">
+          <label for="userPassword">Senha inicial</label>
+          <input id="userPassword" name="password" type="password" minlength="14" autocomplete="new-password" required>
+          <small class="field-hint">Use entre 14 e 72 bytes UTF-8.</small>
+        </div>
+
+        <fieldset class="user-role-field full">
+          <legend>Perfis de acesso</legend>
+          <label class="role-option">
+            <input type="checkbox" name="perfis" value="ADMIN">
+            <span><strong>Administrador</strong><small>Acesso completo e gestão de usuários.</small></span>
+          </label>
+          <label class="role-option">
+            <input type="checkbox" name="perfis" value="VENDEDOR">
+            <span><strong>Vendedor</strong><small>Operação comercial e registro de vendas.</small></span>
+          </label>
+          <label class="role-option">
+            <input type="checkbox" name="perfis" value="ANALISTA">
+            <span><strong>Analista</strong><small>Leitura analítica e acesso ao BI.</small></span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" id="cancelUserDialog">Cancelar</button>
+        <button class="button button-primary" type="submit" id="saveUserButton">Criar usuário</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="userActionDialog" class="form-dialog user-action-dialog">
+  <form id="userActionForm">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow" id="userActionEyebrow">ADMINISTRAÇÃO DE ACESSO</div>
+        <h2 id="userActionTitle">Ação de usuário</h2>
+        <p id="userActionDescription">Atualize os dados da conta selecionada.</p>
+      </div>
+      <button class="close-button" type="button" id="closeUserActionDialog" aria-label="Fechar">×</button>
+    </div>
+
+    <div id="userActionFields" class="dialog-fields"></div>
+
+    <div class="dialog-actions">
+      <button class="button button-quiet" type="button" id="cancelUserActionDialog">Cancelar</button>
+      <button class="button button-primary" type="submit" id="submitUserActionButton">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="userConfirmDialog" class="confirm-dialog user-confirm-dialog">
+  <form method="dialog">
+    <div class="confirm-symbol">i</div>
+    <div class="confirm-eyebrow">CONFIRMAÇÃO ADMINISTRATIVA</div>
+    <h2 id="userConfirmTitle">Confirmar ação?</h2>
+    <p id="userConfirmMessage">Esta ação será registrada na auditoria.</p>
+    <div class="confirm-actions">
+      <button class="button button-quiet" value="cancel">Cancelar</button>
+      <button class="button button-primary" value="confirm" id="confirmUserActionButton">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="auditDetailDialog" class="form-dialog audit-detail-dialog">
+  <div class="dialog-head">
+    <div>
+      <div class="eyebrow">DETALHES DO EVENTO</div>
+      <h2 id="auditDetailTitle">Evento de auditoria</h2>
+      <p id="auditDetailMeta"></p>
+    </div>
+    <button class="close-button" type="button" id="closeAuditDetail" aria-label="Fechar">×</button>
+  </div>
+  <div class="audit-json-grid">
+    <section>
+      <span class="audit-json-label">ANTES</span>
+      <pre id="auditBeforeJson">—</pre>
+    </section>
+    <section>
+      <span class="audit-json-label">DEPOIS</span>
+      <pre id="auditAfterJson">—</pre>
+    </section>
+  </div>
+</dialog>
+
+  <!-- Notificações (toasts) -->
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+</body>
+</html>

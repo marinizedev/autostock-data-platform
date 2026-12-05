@@ -1,0 +1,130 @@
+name: autostock-airflow
+
+x-airflow-image: &airflow_image
+  build:
+    context: .
+    dockerfile: analytics/airflow/Dockerfile
+  image: autostock-airflow:local
+
+services:
+  airflow-db:
+    image: postgres:15
+    container_name: autostock_airflow_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${AIRFLOW_DB_USER}
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      POSTGRES_DB: ${AIRFLOW_DB_NAME}
+    volumes:
+      - airflow_metadata_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U \"$${AIRFLOW_DB_USER}\" -d \"$${AIRFLOW_DB_NAME}\""
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - autostock_network
+
+  airflow-init:
+    <<: *airflow_image
+    container_name: autostock_airflow_init
+    env_file:
+      - .env.airflow
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+    environment: &airflow_environment
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:?}:${AIRFLOW_DB_PASSWORD:?}@airflow-db:5432/${AIRFLOW_DB_NAME:?}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.session
+      # Bancos do projeto: host e porta são da rede Docker; credenciais vêm do .env da raiz
+      MYSQL_HOST: mysql_oltp
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      PG_HOST: postgres_dw
+      PG_PORT: "5432"
+      PG_DATABASE: ${PG_DATABASE}
+      PG_USER: ${PG_USER}
+      PG_PASSWORD: ${PG_PASSWORD}
+      DBT_PROJECT_DIR: /opt/airflow/analytics/dbt_project
+      DBT_PROFILES_DIR: /opt/airflow/analytics/dbt_project
+      DBT_EXECUTABLE: dbt
+      PYTHONPATH: /opt/airflow:/opt/airflow/analytics
+    volumes: &airflow_volumes
+      - ./analytics/airflow/dags:/opt/airflow/dags
+      - autostock_airflow_logs:/opt/airflow/logs
+      - ./analytics/airflow/plugins:/opt/airflow/plugins
+      - ./analytics:/opt/airflow/analytics
+    command:
+      - bash
+      - -c
+      - >-
+        airflow db migrate &&
+        airflow users create
+        --username "$${AIRFLOW_ADMIN_USERNAME}"
+        --password "$${AIRFLOW_ADMIN_PASSWORD}"
+        --firstname "$${AIRFLOW_ADMIN_FIRSTNAME}"
+        --lastname "$${AIRFLOW_ADMIN_LASTNAME}"
+        --role Admin
+        --email "$${AIRFLOW_ADMIN_EMAIL}" || true
+    networks:
+      - autostock_network
+
+  airflow-scheduler:
+    <<: *airflow_image
+    container_name: autostock_airflow_scheduler
+    restart: unless-stopped
+    env_file:
+      - .env.airflow
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    environment:
+      <<: *airflow_environment
+    volumes: *airflow_volumes
+    command: scheduler
+    networks:
+      - autostock_network
+
+  airflow-webserver:
+    <<: *airflow_image
+    container_name: autostock_airflow_webserver
+    restart: unless-stopped
+    env_file:
+      - .env.airflow
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    environment:
+      <<: *airflow_environment
+    volumes: *airflow_volumes
+    ports:
+      - "8081:8080"
+    command: webserver
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:8080/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    networks:
+      - autostock_network
+
+volumes:
+  airflow_metadata_data:
+    name: autostock_airflow_metadata_data
+  autostock_airflow_logs:
+
+networks:
+  autostock_network:
+    external: true
+    name: autostock_network

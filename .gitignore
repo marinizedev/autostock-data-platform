@@ -1,0 +1,33 @@
+HELP.md
+*.iml
+.idea/
+.vscode/
+target/
+.classpath
+.project
+.settings/
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.airflow.example
+
+# Python Virtual Environments & Cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Airflow local
+.env.airflow
+analytics/airflow/logs/
+analytics/airflow/config/airflow.cfg
+analytics/airflow/config/airflow_local_settings.py
+
+# Metadados locais do dbt
+analytics/dbt_project/.user.yml
+
+# Logs e artefatos de execução local
+*.log
+hs_err_pid*.log
+replay_pid*.log

@@ -1,0 +1,56 @@
+services:
+  # Banco Transacional da Aplicação (OLTP)
+  mysql-oltp:
+    image: mysql:8.0
+    container_name: mysql_oltp
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "13306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docs/sql/criar-banco.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./analytics/sql/criar-tabelas.sql:/docker-entrypoint-initdb.d/02-tabelas.sql
+      - ./analytics/sql/dados-exemplo-completo.sql:/docker-entrypoint-initdb.d/03-dados.sql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --protocol=TCP -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks:
+      - autostock_network
+
+  # Data Warehouse Analítico (OLAP)
+  postgres-dw:
+    image: postgres:15
+    container_name: postgres_dw
+    restart: always
+    environment:
+      POSTGRES_DB: ${PG_DATABASE}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    ports:
+      - "15432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - autostock_network
+
+networks:
+  autostock_network:
+    name: autostock_network
+
+volumes:
+  mysql_data:
+  pg_data:

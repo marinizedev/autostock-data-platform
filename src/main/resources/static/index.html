@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191e">
+  <meta name="description" content="Explore os veículos disponíveis no catálogo AutoStock.">
+  <title>AutoStock — Encontre seu próximo movimento</title>
+  <link rel="stylesheet" href="/vitrine.css?v=3">
+  <script src="/vitrine.js?v=3" defer></script>
+</head>
+<body>
+  <header class="public-header">
+    <a class="public-brand" href="/" aria-label="AutoStock, início">
+      <span class="brand-symbol" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="m5 25 3-8.5a3 3 0 0 1 2.8-2h18.4a3 3 0 0 1 2.8 2L35 25v7h-5v-2.5H10V32H5v-7Z"/><path d="M8 24h24l-2.1-5.8a1 1 0 0 0-.94-.66H11.05a1 1 0 0 0-.94.66L8 24Z"/><circle cx="11" cy="25" r="1.4"/><circle cx="29" cy="25" r="1.4"/><path d="M13 10h14"/></svg>
+      </span>
+      <span><strong>AutoStock</strong><small>VEÍCULOS & MOVIMENTO</small></span>
+    </a>
+    <nav class="public-nav" aria-label="Navegação pública">
+      <a href="#estoque">Explorar veículos</a>
+      <a href="#transparencia">Como funciona</a>
+      <a class="staff-link" href="/login.html">Área da equipe <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="public-hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> CATÁLOGO AUTOSTOCK</span>
+        <h1 id="heroTitle">Encontre seu próximo <em>movimento.</em></h1>
+        <p>Explore os veículos disponíveis e compare as informações cadastradas para cada unidade.</p>
+        <div class="hero-actions">
+          <a class="primary-cta" href="#estoque">Explorar veículos <span aria-hidden="true">↓</span></a>
+          <span class="hero-count"><strong id="availableCount">—</strong> unidades disponíveis</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Imagem ilustrativa de veículo">
+        <img src="/assets/vehicles/volkswagen_tcross_preto_2023.png" alt="Imagem ilustrativa de um SUV Volkswagen T-Cross" fetchpriority="high">
+        <div class="hero-image-shade"></div>
+        <span class="image-note"><i></i> IMAGEM ILUSTRATIVA</span>
+        <div class="hero-caption"><span>01 <i>/</i> AUTOSTOCK</span><strong>Escolhas com mais clareza.</strong></div>
+      </div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+    </section>
+
+    <section class="catalog-section" id="estoque" aria-labelledby="catalogTitle">
+      <div class="catalog-heading">
+        <div>
+          <span class="section-index">01 / CATÁLOGO</span>
+          <h2 id="catalogTitle">Disponíveis para <em>seguir.</em></h2>
+          <p>Informações do estoque atualizadas diretamente do cadastro.</p>
+        </div>
+        <div class="catalog-count"><strong id="resultCount">—</strong><span>resultados</span></div>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="catalog-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchVehicles" type="search" placeholder="Busque por marca, modelo ou cor" aria-label="Buscar veículos">
+        </label>
+        <label class="type-select">
+          <span class="visually-hidden">Tipo de veículo</span>
+          <select id="typeFilter" aria-label="Filtrar por tipo">
+            <option value="">Todos os tipos</option>
+            <option value="HATCH">Hatch</option>
+            <option value="SEDA">Sedã</option>
+            <option value="SUV">SUV</option>
+            <option value="PICAPE">Picape</option>
+            <option value="COUPE">Cupê</option>
+            <option value="MOTO">Moto</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="publicVehicleGrid" class="public-vehicle-grid" aria-live="polite">
+        <div class="catalog-state"><span class="loader"></span> Carregando veículos disponíveis…</div>
+      </div>
+    </section>
+
+    <section class="how-it-works" id="transparencia" aria-labelledby="howItWorksTitle">
+      <div class="how-it-works-intro">
+        <div class="how-it-works-mark" aria-hidden="true">A<span>.</span></div>
+        <div>
+          <span class="section-index">02 / COMO FUNCIONA</span>
+          <h2 id="howItWorksTitle">Uma forma mais clara de escolher seu próximo veículo.</h2>
+          <p>
+            O AutoStock organiza as informações dos veículos disponíveis para que você
+            possa explorar o catálogo, comparar detalhes importantes e conversar com a
+            equipe com mais segurança.
+          </p>
+        </div>
+      </div>
+
+      <div class="how-it-works-steps">
+        <article class="how-step">
+          <span class="how-step-number">01</span>
+          <div>
+            <h3>Explore</h3>
+            <p>
+              Veja os veículos disponíveis no catálogo e filtre por marca, modelo,
+              cor ou tipo de veículo.
+            </p>
+          </div>
+        </article>
+
+        <article class="how-step">
+          <span class="how-step-number">02</span>
+          <div>
+            <h3>Confira os detalhes</h3>
+            <p>
+              Compare ano, quilometragem, cor, tipo e preço anunciado de cada unidade
+              antes de entrar em contato.
+            </p>
+          </div>
+        </article>
+
+        <article class="how-step">
+          <span class="how-step-number">03</span>
+          <div>
+            <h3>Confirme com a equipe</h3>
+            <p>
+              A disponibilidade pode mudar. Confirme a unidade, a documentação e as
+              condições comerciais diretamente com a equipe.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="how-it-works-note">
+        <span class="how-note-icon" aria-hidden="true">i</span>
+        <p>
+          As imagens apresentadas são ilustrativas. Os dados de ano, cor,
+          quilometragem e preço refletem o cadastro do estoque no momento da consulta.
+          Este catálogo não realiza reserva, compra ou pagamento online.
+        </p>
+        <a href="#estoque" class="text-cta">Voltar ao catálogo <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <a class="footer-brand" href="/">AutoStock <span>•</span> Veículos & Movimento</a>
+    <span>Catálogo demonstrativo conectado ao estoque.</span>
+    <a href="/login.html">Área da equipe <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <dialog id="publicVehicleDialog" class="public-dialog">
+    <button class="dialog-close" id="closePublicDialog" type="button" aria-label="Fechar detalhes">×</button>
+    <div class="dialog-photo-wrap">
+      <img id="publicDetailPhoto" src="" alt="" class="dialog-photo">
+      <span class="image-note"><i></i> IMAGEM ILUSTRATIVA</span>
+    </div>
+    <div class="dialog-content">
+      <span class="dialog-kicker">VEÍCULO DISPONÍVEL</span>
+      <div class="dialog-title-row"><div><p id="publicDetailBrand" class="dialog-brand"></p><h2 id="publicDetailTitle"></h2></div><div class="dialog-price"><span>PREÇO ANUNCIADO</span><strong id="publicDetailPrice"></strong></div></div>
+      <div class="detail-specs">
+        <div><span>Ano de fabricação</span><strong id="publicDetailYear"></strong></div>
+        <div><span>Quilometragem</span><strong id="publicDetailMileage"></strong></div>
+        <div><span>Cor</span><strong id="publicDetailColor"></strong></div>
+        <div><span>Tipo</span><strong id="publicDetailType"></strong></div>
+      </div>
+      <p class="dialog-note">A imagem é ilustrativa. Consulte a equipe para confirmar a unidade, a disponibilidade e as condições de negociação.</p>
+      <button class="dialog-done" id="closePublicDialogBottom" type="button">Voltar ao catálogo <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <div id="publicToast" class="public-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
