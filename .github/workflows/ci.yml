@@ -1,0 +1,122 @@
+name: AutoStock CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  backend-java:
+    name: Backend Java — testes automatizados
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Executar testes Maven
+        run: mvn -B clean test
+
+  python-validation:
+    name: Python — validação de sintaxe
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validar sintaxe Python
+        run: python -m compileall -q src analytics
+
+  javascript-validation:
+    name: JavaScript — validação de sintaxe
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validar sintaxe JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          while IFS= read -r file; do
+            echo "Validando: $file"
+            node --check "$file"
+          done < <(find src/main/resources/static -type f -name '*.js' -print)
+
+  repository-hygiene:
+    name: Repositório — higiene e segredos
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Verificar artefatos proibidos rastreados
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          forbidden_patterns=(
+            '^\.env$'
+            '^\.env\.airflow$'
+            '^analytics/\.env$'
+            '(^|/)\.venv(/|$)'
+            '(^|/)venv(/|$)'
+            '(^|/)target(/|$)'
+            '(^|/)__pycache__(/|$)'
+            '\.pyc$'
+            '\.log$'
+          )
+
+          tracked_files="$(git ls-files)"
+
+          for pattern in "${forbidden_patterns[@]}"; do
+            if echo "$tracked_files" | grep -E "$pattern"; then
+              echo "Arquivo proibido rastreado: $pattern"
+              exit 1
+            fi
+          done
+
+          echo "Nenhum artefato proibido está rastreado."
+
+      - name: Verificar credenciais fixas nos Compose
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          compose_files="docker-compose.yml docker-compose.airflow.yml"
+
+          if grep -nE \
+            'MYSQL_ROOT_PASSWORD: (rootpassword|password|app_password)|POSTGRES_PASSWORD: (dw_password|password|postgres)|MYSQL_PASSWORD: app_password|AIRFLOW_DB_PASSWORD: (airflow|password)' \
+            $compose_files; then
+            echo "Possível credencial fixa encontrada nos arquivos Compose."
+            exit 1
+          fi
+
+          echo "Nenhuma credencial de demonstração conhecida foi encontrada nos Compose."
